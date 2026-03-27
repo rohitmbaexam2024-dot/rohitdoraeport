@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohit Nagesh Dora — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #181818;
+    --fg: #F0EDE6;
+    --fg2: #A09990;
+    --fg3: #5A5550;
+    --border: rgba(201,168,76,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 720px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--fg2);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    color: var(--fg2);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #0A0A0A;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    gap: 48px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-top: 4px;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--fg2);
+    margin-bottom: 20px;
+    line-height: 1.9;
+  }
+
+  .about-text p strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .about-contacts {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--fg2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover { color: var(--gold); }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .pillar {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .pillar:hover { border-color: var(--gold); }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .pillar:hover::before { transform: scaleX(1); }
+
+  .pillar-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .pillar-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .pillar-desc {
+    font-size: 12px;
+    color: var(--fg3);
+    line-height: 1.6;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    transition: border-color 0.25s;
+  }
+
+  .skill-group:hover { border-color: var(--gold); }
+
+  .skill-group-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-bar-row {
+    margin-bottom: 16px;
+  }
+
+  .skill-bar-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .skill-name { color: var(--fg2); }
+  .skill-pct { font-family: 'DM Mono', monospace; color: var(--gold); font-size: 11px; }
+
+  .skill-track {
+    height: 2px;
+    background: var(--bg3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .skill-tag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    color: var(--fg2);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── EDUCATION ── */
+  .edu-timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .edu-item {
+    position: relative;
+    margin-bottom: 52px;
+  }
+
+  .edu-item:last-child { margin-bottom: 0; }
+
+  .edu-dot {
+    position: absolute;
+    left: -38px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+  }
+
+  .edu-dot.current {
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--gold-dim);
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--fg);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-size: 14px;
+    color: var(--fg2);
+    margin-bottom: 8px;
+  }
+
+  .edu-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    background: var(--gold-dim);
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 600px;
+  }
+
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .cert-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+  .cert-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 3px;
+  }
+
+  .cert-type {
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── TRAITS ── */
+  .traits-marquee {
+    overflow: hidden;
+    margin: 0 -60px;
+    padding: 0 0 8px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--fg3);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { right: 24px; bottom: 40px; gap: 24px; }
+    section { padding: 72px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    footer { padding: 36px 24px; }
+    .traits-marquee { margin: 0 -24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">R. N. Dora</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Finance &amp; Strategy · PGDM 2025–27</span>
+    <h1 class="hero-name">Rohit<br><em>Nagesh Dora</em></h1>
+    <p class="hero-title">// PGDM Candidate · ISBR Business School, Bangalore</p>
+    <p class="hero-bio">Finance-focused management student with a strong command of financial analysis, data-driven decision-making, and business strategy. Uniquely bridging quantitative insight with visual storytelling through professional video editing.</p>
+    <div class="hero-cta">
+      <a href="mailto:rohit.nageshpg25342@isbr.in" class="btn-primary">→ Get in Touch</a>
+      <a href="https://www.linkedin.com/in/rohitdora007" target="_blank" class="btn-outline">↗ LinkedIn Profile</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">7.8</div>
+      <div class="stat-label">Graduation CGPA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">80%</div>
+      <div class="stat-label">Class XII Score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">02</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="traits-marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- duplicated for seamless loop -->
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a <strong>finance-focused PGDM student</strong> at ISBR Business School, Bangalore, building a strong foundation in financial analysis, strategic planning, and data-driven business decision-making.</p>
+      <p>My academic journey spans commerce and science, giving me a <strong>multidimensional perspective</strong> on how quantitative thinking and strategic insight intersect to drive sustainable business growth.</p>
+      <p>Beyond finance, I bring a distinct creative edge as a <strong>professional video editor</strong> using DaVinci Resolve — enabling me to communicate complex ideas with visual clarity and narrative impact. I am equally comfortable decoding a balance sheet and crafting a compelling story from data.</p>
+      <div class="about-contacts" id="contact">
+        <a href="tel:9019440075" class="contact-item">
+          <span class="contact-icon">📞</span>
+          +91 9019440075
+        </a>
+        <a href="mailto:rohit.nageshpg25342@isbr.in" class="contact-item">
+          <span class="contact-icon">✉</span>
+          rohit.nageshpg25342@isbr.in
+        </a>
+        <a href="https://www.linkedin.com/in/rohitdora007" target="_blank" class="contact-item">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/rohitdora007
+        </a>
+        <a class="contact-item">
+          <span class="contact-icon">📍</span>
+          Electronic City, Bengaluru
+        </a>
+      </div>
+    </div>
+    <div class="about-pillars reveal">
+      <div class="pillar">
+        <span class="pillar-icon">📊</span>
+        <div class="pillar-title">Financial Analysis</div>
+        <div class="pillar-desc">Interpreting financial data, identifying trends, and translating insights into actionable strategic decisions.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🧠</span>
+        <div class="pillar-title">Strategic Thinking</div>
+        <div class="pillar-desc">Connecting macro business context with micro-level data to form robust, long-term strategies.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🎬</span>
+        <div class="pillar-title">Visual Storytelling</div>
+        <div class="pillar-desc">Professional video editing in DaVinci Resolve to transform raw ideas into compelling visual narratives.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">⚙️</span>
+        <div class="pillar-title">AI-Powered Workflow</div>
+        <div class="pillar-desc">Leveraging tools like ChatGPT and KNIME to accelerate research, analysis, and workflow automation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Skills &amp; Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Finance &amp; Analysis</div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">Financial Analysis</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">MS Excel · Data Analysis</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">Budgeting &amp; Cost Analysis</span><span class="skill-pct">75%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="75"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">Basic Accounting</span><span class="skill-pct">78%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="78"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">Market &amp; Financial Research</span><span class="skill-pct">82%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="82"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Technology &amp; Tools</div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">DaVinci Resolve · Video Edit</span><span class="skill-pct">88%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="88"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">Bloomberg Terminal</span><span class="skill-pct">72%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="72"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">KNIME Analytics</span><span class="skill-pct">70%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-top"><span class="skill-name">AI Tools · ChatGPT</span><span class="skill-pct">84%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-pct="84"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Professional Strengths</div>
+      <div class="skill-tag-grid">
+        <span class="skill-tag">Analytical Thinking</span>
+        <span class="skill-tag">Strategic Planning</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Multi-tasking</span>
+        <span class="skill-tag">Result-oriented</span>
+        <span class="skill-tag">Cross-functional Collaboration</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Data Interpretation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-timeline reveal">
+
+    <div class="edu-item">
+      <div class="edu-dot current"></div>
+      <div class="edu-year">2025 — 2027 · Current</div>
+      <div class="edu-degree">Post Graduate Diploma in Management</div>
+      <div class="edu-school">ISBR Business School, Bengaluru</div>
+      <span class="edu-score">★ Finance Specialisation · In Progress</span>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">2020 — 2023</div>
+      <div class="edu-degree">Bachelor of Commerce (Graduation)</div>
+      <div class="edu-school">KLE RLS Rajalakhamagouda College, Belagavi</div>
+      <span class="edu-score">CGPA — 7.8 / 10</span>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">2020</div>
+      <div class="edu-degree">Class XII — Science</div>
+      <div class="edu-school">JSS Science College, Dharwad</div>
+      <span class="edu-score">Score — 80.16%</span>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">Completed</div>
+      <div class="edu-degree">Class X — Secondary Education</div>
+      <div class="edu-school">Shri Sangameshwara Madhyamika Shala, Chadchan</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-badge">📈</div>
+      <div>
+        <div class="cert-name">Bloomberg</div>
+        <div class="cert-type">Financial Markets · Certified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">🔬</div>
+      <div>
+        <div class="cert-name">KNIME</div>
+        <div class="cert-type">Data Analytics · Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Rohit Nagesh Dora</div>
+  <div class="footer-copy">PGDM 2025–27 · ISBR Bengaluru · Finance & Strategy</div>
+  <div class="footer-links">
+    <a href="mailto:rohit.nageshpg25342@isbr.in">Email</a>
+    <a href="https://www.linkedin.com/in/rohitdora007" target="_blank">LinkedIn</a>
+    <a href="tel:9019440075">Call</a>
+  </div>
+</footer>
+
+<script>
+  // Marquee content
+  const traits = [
+    'Financial Analysis','Strategic Planning','Bloomberg Certified',
+    'KNIME Certified','DaVinci Resolve','Data-Driven Thinking',
+    'Video Storytelling','Market Research','MS Excel','AI Tools',
+    'Cross-functional Collaboration','Result-Oriented'
+  ];
+  const track = document.getElementById('marqueeTrack');
+  const doubled = [...traits, ...traits];
+  doubled.forEach(t => {
+    const el = document.createElement('span');
+    el.className = 'marquee-item';
+    el.innerHTML = `<span class="marquee-dot"></span>${t}`;
+    track.appendChild(el);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Also trigger bars visible in viewport on load
+  document.querySelectorAll('.skill-fill').forEach(bar => {
+    const rect = bar.getBoundingClientRect();
+    if (rect.top < window.innerHeight) bar.style.width = bar.dataset.pct + '%';
+  });
+</script>
+</body>
+</html>
